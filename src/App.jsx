@@ -1,6 +1,7 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Sidebar from './components/Sidebar';
+import Dashboard from './components/Dashboard';
 
 function Placeholder({ title }) {
   return (
@@ -18,7 +19,7 @@ function App() {
         <Sidebar />
         <main className="main-content">
           <Routes>
-            <Route path="/" element={<Placeholder title="Dashboard" />} />
+            <Route path="/" element={<Dashboard />} />
             <Route path="/analytics" element={<Placeholder title="Analytics" />} />
             <Route path="/users" element={<Placeholder title="Users" />} />
             <Route path="/settings" element={<Placeholder title="Settings" />} />
