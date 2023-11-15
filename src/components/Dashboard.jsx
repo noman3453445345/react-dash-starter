@@ -1,5 +1,6 @@
 import React from 'react';
 import StatsCard from './StatsCard';
+import { RevenueChart, UserSourceChart } from './Chart';
 
 const statsData = [
   {
@@ -49,11 +50,11 @@ function Dashboard() {
       <div className="charts-section">
         <div className="chart-container">
           <h3>Revenue Over Time</h3>
-          <p className="chart-placeholder">Chart coming soon...</p>
+          <RevenueChart />
         </div>
         <div className="chart-container">
           <h3>Users by Source</h3>
-          <p className="chart-placeholder">Chart coming soon...</p>
+          <UserSourceChart />
         </div>
       </div>
     </div>
