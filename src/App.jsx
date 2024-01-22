@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Sidebar from './components/Sidebar';
 import Dashboard from './components/Dashboard';
@@ -13,10 +13,24 @@ function Placeholder({ title }) {
 }
 
 function App() {
+  const [darkMode, setDarkMode] = useState(() => {
+    const saved = localStorage.getItem('theme');
+    return saved === 'dark';
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', darkMode ? 'dark' : 'light');
+    localStorage.setItem('theme', darkMode ? 'dark' : 'light');
+  }, [darkMode]);
+
+  const handleToggleTheme = () => {
+    setDarkMode((prev) => !prev);
+  };
+
   return (
     <Router>
       <div className="app">
-        <Sidebar />
+        <Sidebar darkMode={darkMode} onToggleTheme={handleToggleTheme} />
         <main className="main-content">
           <Routes>
             <Route path="/" element={<Dashboard />} />

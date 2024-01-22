@@ -1,7 +1,7 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 
-function Sidebar() {
+function Sidebar({ darkMode, onToggleTheme }) {
   return (
     <aside className="sidebar">
       <div className="sidebar-header">
@@ -40,6 +40,13 @@ function Sidebar() {
       </nav>
       <div className="sidebar-footer">
         <p>v0.1.0</p>
+        <button
+          className="theme-toggle"
+          onClick={onToggleTheme}
+          title={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+        >
+          {darkMode ? '\u2600' : '\u263E'}
+        </button>
       </div>
     </aside>
   );
