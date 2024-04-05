@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   LineChart,
   Line,
@@ -43,9 +43,35 @@ const tooltipStyle = {
   fontSize: '0.85rem',
 };
 
+/**
+ * Force ResponsiveContainer to remeasure after window resize.
+ * Recharts sometimes doesn't pick up container size changes
+ * when the sidebar collapses or the layout shifts.
+ */
+function useResizeKey() {
+  const [key, setKey] = useState(0);
+
+  useEffect(() => {
+    let timeout;
+    const handleResize = () => {
+      clearTimeout(timeout);
+      timeout = setTimeout(() => setKey((k) => k + 1), 200);
+    };
+    window.addEventListener('resize', handleResize);
+    return () => {
+      clearTimeout(timeout);
+      window.removeEventListener('resize', handleResize);
+    };
+  }, []);
+
+  return key;
+}
+
 function RevenueChart() {
+  const resizeKey = useResizeKey();
+
   return (
-    <ResponsiveContainer width="100%" height={300}>
+    <ResponsiveContainer key={resizeKey} width="100%" height={300}>
       <LineChart data={revenueData} margin={{ top: 5, right: 20, left: 0, bottom: 5 }}>
         <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
         <XAxis
@@ -88,8 +114,10 @@ function RevenueChart() {
 }
 
 function UserSourceChart() {
+  const resizeKey = useResizeKey();
+
   return (
-    <ResponsiveContainer width="100%" height={300}>
+    <ResponsiveContainer key={resizeKey} width="100%" height={300}>
       <BarChart data={userSourceData} margin={{ top: 5, right: 20, left: 0, bottom: 5 }}>
         <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" vertical={false} />
         <XAxis
